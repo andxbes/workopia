@@ -34,7 +34,24 @@ docker compose up -d --build
 
 ## Composer and a blank Laravel project
 
-Composer is already installed in the `phpfpm` container. Run these commands from the repository root.
+Composer is already installed in the `phpfpm` container.
+
+### VS Code task
+
+1. Copy the env files if you have not already:
+
+```bash
+cp .env.example .env
+cp local/.env.example local/.env
+```
+
+2. In VS Code / Cursor run **Terminal → Run Task… → Laravel: create project**.
+
+The task starts the stack, creates Laravel in `app/`, generates `APP_KEY` when it is empty, and runs migrations. It installs into a temporary directory first, so the `local/.env` mount does not block `create-project`.
+
+### Manual install
+
+Run these commands from the repository root.
 
 `/app` must be empty for `create-project`. `local/.env` is mounted as `/app/.env`, so comment that volume out first:
 

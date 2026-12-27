@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+
+if [[ ! -f .env ]]; then
+  echo "Missing .env. Copy .env.example to .env first."
+  exit 1
+fi
+
+if [[ ! -f local/.env ]]; then
+  echo "Missing local/.env. Copy local/.env.example to local/.env first."
+  exit 1
+fi
+
+if [[ -f app/artisan ]]; then
+  echo "Laravel is already installed in app/."
+  exit 1
+fi
+
+set -a
+# shellcheck disable=SC1091
+source .env
+set +a
+
+echo "Starting Docker stack..."
+docker compose up -d --build
+
+echo "Waiting for PostgreSQL..."
+for _ in $(seq 1 30); do
+  if docker compose exec -T postgres pg_isready -U "${DB_USERNAME}" -d "${DB_DATABASE}" >/dev/null 2>&1; then
+    break
+  fi
+  sleep 1
+done
+
+if ! docker compose exec -T postgres pg_isready -U "${DB_USERNAME}" -d "${DB_DATABASE}" >/dev/null 2>&1; then
+  echo "PostgreSQL is not ready."
+  exit 1
+fi
+
+echo "Creating Laravel project in a temporary directory..."
+docker compose exec -T phpfpm sh -lc '
+  set -eu
+  tmp=/tmp/laravel-src
+  rm -rf "$tmp"
+  composer create-project laravel/laravel "$tmp" --prefer-dist --no-interaction
+  mkdir -p /app
+  tar -C "$tmp" --exclude=.env -cf - . | tar -C /app -xf -
+  rm -rf "$tmp"
+  rm -f /app/.gitkeep
+'
+
+if ! grep -qE "^APP_KEY=base64:.+" local/.env; then
+  echo "Generating APP_KEY..."
+  docker compose exec -T phpfpm php artisan key:generate --force
+else
+  echo "APP_KEY is already set in local/.env."
+fi
+
+echo "Running migrations..."
+docker compose exec -T phpfpm php artisan migrate --force
+
+echo "Laravel is ready: http://localhost"

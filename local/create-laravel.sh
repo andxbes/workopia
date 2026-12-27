@@ -9,9 +9,14 @@ if [[ ! -f .env ]]; then
   exit 1
 fi
 
-if [[ ! -f local/.env ]]; then
-  echo "Missing local/.env. Copy local/.env.example to local/.env first."
+if [[ -d local/.env ]]; then
+  echo "local/.env is a directory. Remove it and create an empty file instead."
   exit 1
+fi
+
+if [[ ! -f local/.env ]]; then
+  echo "Creating empty local/.env for Laravel to fill during install..."
+  touch local/.env
 fi
 
 if [[ -f app/artisan ]]; then

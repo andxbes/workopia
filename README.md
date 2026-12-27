@@ -17,11 +17,11 @@ Application code lives in `app/`. Nginx serves the site from `app/public`.
 
 ## First start
 
-1. Copy the env files. Adjust `UID` / `GID` if needed (`id -u`, `id -g`):
+1. Copy the root env file. Adjust `UID` / `GID` if needed (`id -u`, `id -g`):
 
 ```bash
 cp .env.example .env
-cp local/.env.example local/.env
+touch local/.env
 ```
 
 2. Build and start the containers:
@@ -30,7 +30,7 @@ cp local/.env.example local/.env
 docker compose up -d --build
 ```
 
-`local/.env.example` leaves `APP_KEY` empty. Generate it after Laravel is installed, see below.
+`local/.env` stays empty until Laravel is installed. `APP_KEY` is generated into that file during install. Do not put `APP_KEY` in the root `.env`: Docker would inject it and Laravel would ignore the generated key.
 
 ## Composer and a blank Laravel project
 
@@ -38,16 +38,15 @@ Composer is already installed in the `phpfpm` container.
 
 ### VS Code task
 
-1. Copy the env files if you have not already:
+1. Copy the root env file if you have not already:
 
 ```bash
 cp .env.example .env
-cp local/.env.example local/.env
 ```
 
 2. In VS Code / Cursor run **Terminal → Run Task… → Laravel: create project**.
 
-The task starts the stack, creates Laravel in `app/`, lets Laravel overwrite `local/.env`, generates `APP_KEY` when it is empty, and runs migrations. Server settings such as database and Redis stay in the root `.env` and override the Laravel file.
+The task starts the stack, creates an empty `local/.env` if needed, installs Laravel in `app/`, lets Laravel write its `.env` over `local/.env`, generates `APP_KEY` when it is empty, and runs migrations. All other settings stay in the root `.env` and override the Laravel file.
 
 ### Manual install
 
@@ -136,14 +135,14 @@ docker compose down -v
 
 | File | Purpose |
 | --- | --- |
-| `.env` | Server values: Compose, UID/GID, database, Redis, mail transport, `APP_URL` |
-| `local/.env` | Laravel application env. The create-project task overwrites this file |
+| `.env` | All shared settings: Compose, app defaults, database, Redis, mail |
+| `local/.env` | Empty until install. Laravel writes `APP_KEY` and its own `.env` here |
 
-Neither file is committed. The repository keeps only `.env.example` and `local/.env.example`.
+Neither file is committed. The repository keeps `.env.example` and an empty `local/.env.example`.
 
-Keep connection settings in the root `.env`: which database, host, credentials, Redis, and mail disk path. Compose uses them for Postgres and injects them into `phpfpm`. Laravel prefers those environment variables over `/app/.env`, so a fresh Laravel `.env` can overwrite `local/.env` without losing the Docker database or Redis location.
+`local/.env` must exist as a file before `docker compose up`, otherwise Docker may create a directory with that name. The create-project task runs `touch local/.env` automatically.
 
-`local/.env` is mounted into the container as `/app/.env`.
+Compose injects the root `.env` into `phpfpm`. Laravel prefers those environment variables over `/app/.env`. Keep `APP_KEY` only in `local/.env`.
 
 ## Mail
 

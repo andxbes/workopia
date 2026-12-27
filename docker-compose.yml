@@ -1,0 +1,97 @@
+networks:
+  site_network:
+    name: ${COMPOSE_PROJECT_NAME:-workopia}
+    driver: bridge
+
+services:
+  redis:
+    image: redis:latest
+    restart: unless-stopped
+    networks:
+      - site_network
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+
+  postgres:
+    image: postgres:latest
+    restart: unless-stopped
+    networks:
+      - site_network
+    environment:
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./db:/docker-entrypoint-initdb.d
+
+  adminer:
+    image: adminer:latest
+    restart: unless-stopped
+    networks:
+      - site_network
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+    ports:
+      - "88:8080"
+
+  phpfpm:
+    # user: 1000:100000
+    build:
+      context: ./php
+      dockerfile: Dockerfile
+    image: andxbes/php-fpm:8.5-LE
+    user: "${UID}:${GID}"
+    restart: unless-stopped
+    working_dir: /app
+    networks:
+      - site_network
+    depends_on:
+      - postgres
+      - redis
+    env_file:
+      - .env
+    ports:
+      - "9000:9000"
+      - "9111:9111"
+    volumes:
+      - ./php/custom.ini:/usr/local/etc/php/conf.d/custom.ini:cached
+      - ./php/www.conf:/usr/local/etc/php-fpm.d/www.conf:cached
+      - ./php/mailtodisk:/usr/local/bin/phpmailer:cached
+      - ./mailtodisk:/mails:default
+      - ./app:/app:default
+      # - ./xdebug:/app/xdebug:default
+      - ./local/.env:/app/.env:cached
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  nginx:
+    image: "nginx:latest"
+    restart: unless-stopped
+    depends_on:
+      - phpfpm
+    networks:
+      - site_network
+    ports:
+      - "80:80"
+      - "443:8443"
+    volumes:
+      - ./nginx/server_block.conf:/etc/nginx/conf.d/default.conf:cached
+      - ./nginx/certs/:/certs/
+    volumes_from:
+      - phpfpm
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  redis_data:
+    driver: local
+  postgres_data:
+    driver: local
+  php-data:
+    driver: local

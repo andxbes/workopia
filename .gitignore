@@ -1,0 +1,38 @@
+# Secrets and local env
+.env
+.env.backup
+.env.production
+local/.env
+
+# TLS private key
+nginx/certs/*.key
+
+# Laravel app artifacts
+/app/.env
+/app/.env.backup
+/app/.env.production
+/app/vendor
+/app/node_modules
+/app/public/build
+/app/public/hot
+/app/public/storage
+/app/storage/*.key
+/app/storage/pail
+/app/storage/logs/*
+!/app/storage/logs/.gitignore
+/app/bootstrap/cache/*
+!/app/bootstrap/cache/.gitignore
+/app/.phpunit.cache
+/app/.phpunit.result.cache
+/app/auth.json
+
+# Local mail dumps
+/mailtodisk/*
+!/mailtodisk/.gitkeep
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+.idea
+.vscode
+.zed

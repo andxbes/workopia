@@ -1,0 +1,18 @@
+#!/bin/sh
+# OpenServer MailToDisk analogue: dump PHP mail() stdin to .eml files.
+set -eu
+
+MAIL_DIR="${MAILTODISK_DIR:-/mails}"
+mkdir -p "$MAIL_DIR"
+
+stamp="$(date '+%Y-%m-%d_%H-%M-%S')"
+out="${MAIL_DIR}/${stamp}_$$.eml"
+n=0
+while [ -e "$out" ]; do
+	n=$((n + 1))
+	out="${MAIL_DIR}/${stamp}_$$_${n}.eml"
+done
+
+cat > "$out"
+chmod 644 "$out" 2>/dev/null || true
+exit 0

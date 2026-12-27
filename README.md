@@ -49,7 +49,7 @@ cp .env.example .env
 
 2. In VS Code / Cursor run **Terminal → Run Task… → Laravel: create project**.
 
-The task generates local HTTPS certificates if needed, starts the stack, creates an empty `local/.env` if needed, installs Laravel in `app/`, lets Laravel write its `.env` over `local/.env`, generates `APP_KEY` when it is empty, and runs migrations. All other settings stay in the root `.env` and override the Laravel file.
+The task generates local HTTPS certificates if needed, starts the stack, creates an empty `local/.env` if needed, installs Laravel in `app/`, copies `local/vite.config.js` over Laravel's default Vite config, lets Laravel write its `.env` over `local/.env`, generates `APP_KEY` when it is empty, and runs migrations. All other settings stay in the root `.env` and override the Laravel file.
 
 ### Manual install
 
@@ -73,6 +73,8 @@ docker compose up -d phpfpm
 
 ```bash
 docker compose exec phpfpm composer create-project laravel/laravel .
+cp local/vite.config.js app/vite.config.js
+cp .nvmrc app/.nvmrc
 ```
 
 4. Restore the `local/.env` mount and recreate the stack:
@@ -110,11 +112,22 @@ docker compose exec phpfpm composer require vendor/package
 docker compose exec phpfpm php artisan list
 ```
 
-Laravel frontend assets need Node.js on the host or a separate container. The PHP image does not include Node.
+Laravel frontend assets need Node.js 20.19+ or 22.12+ on the host. The PHP image does not include Node. The repo has `.nvmrc` for Node 24.
+
+`local/vite.config.js` is the Docker-aware Vite config. The create-project script copies it to `app/vite.config.js`. It points Vite at the repo root `.env`, listens on `localhost:5173`, allows CORS from `http://localhost` and `https://localhost`, and refreshes the browser when Blade files change.
 
 ```bash
 cd app
+nvm use
 npm install
+npm run dev
+```
+
+Keep `npm run dev` running and open [http://localhost](http://localhost) or [https://localhost](https://localhost). Blade, CSS, and JS changes refresh in the browser while the Vite server is running. For a static production build:
+
+```bash
+cd app
+nvm use
 npm run build
 ```
 

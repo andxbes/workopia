@@ -27,6 +27,11 @@ export default defineConfig({
         port: 5173,
         strictPort: true,
         origin: 'http://localhost:5173',
+        // Keep CORS independent from server.origin, otherwise module scripts
+        // from http(s)://localhost are blocked and Blade refresh never runs.
+        cors: {
+            origin: /^https?:\/\/(?:(?:[^:]+\.)?localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/,
+        },
         watch: {
             ignored: ['**/storage/framework/views/**'],
         },

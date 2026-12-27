@@ -119,7 +119,7 @@ npm install
 npm run dev
 ```
 
-Keep `npm run dev` running and open [http://localhost](http://localhost). For a static production build:
+Keep `npm run dev` running and open [http://localhost](http://localhost) or [https://localhost](https://localhost). Blade, CSS, and JS changes refresh in the browser while the Vite server is running. For a static production build:
 
 ```bash
 cd app

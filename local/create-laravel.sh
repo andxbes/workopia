@@ -31,6 +31,7 @@ set +a
 
 echo "Starting Docker stack..."
 docker compose up -d --build
+docker compose up -d --force-recreate phpfpm nginx
 
 echo "Waiting for PostgreSQL..."
 for _ in $(seq 1 30); do
@@ -52,12 +53,14 @@ docker compose exec -T phpfpm sh -lc '
   rm -rf "$tmp"
   composer create-project laravel/laravel "$tmp" --prefer-dist --no-interaction
   mkdir -p /app
-  tar -C "$tmp" -cf - . | tar -C /app -xf -
+  tar -C "$tmp" --exclude=.env -cf - . | tar -C /app -xf -
+  # Write through the bind-mounted /app/.env instead of replacing the mount point.
+  cat "$tmp/.env" > /app/.env
   rm -rf "$tmp"
   rm -f /app/.gitkeep
 '
 
-echo "Laravel .env overwrote local/.env."
+echo "Laravel wrote its .env to local/.env."
 
 if ! grep -qE "^APP_KEY=base64:.+" local/.env; then
   echo "Generating APP_KEY..."

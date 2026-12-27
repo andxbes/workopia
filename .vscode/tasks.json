@@ -4,7 +4,8 @@
     {
       "label": "Laravel: create project",
       "type": "shell",
-      "command": "${workspaceFolder}/local/create-laravel.sh",
+      "command": "bash",
+      "args": ["${workspaceFolder}/local/create-laravel.sh"],
       "options": {
         "cwd": "${workspaceFolder}"
       },

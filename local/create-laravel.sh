@@ -70,6 +70,10 @@ docker compose exec -T phpfpm sh -lc '
   rm -f /app/.gitkeep
 '
 
+echo "Applying Docker Vite config for host npm run dev..."
+cp "$ROOT/local/vite.config.js" "$ROOT/app/vite.config.js"
+cp "$ROOT/.nvmrc" "$ROOT/app/.nvmrc"
+
 echo "Laravel wrote its .env to local/.env."
 
 if ! grep -qE "^APP_KEY=base64:.+" local/.env; then
@@ -83,3 +87,4 @@ echo "Running migrations..."
 docker compose exec -T phpfpm php artisan migrate --force
 
 echo "Laravel is ready: http://localhost"
+echo "Frontend dev mode: cd app && nvm use && npm install && npm run dev"

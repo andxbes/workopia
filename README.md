@@ -124,7 +124,7 @@ docker compose exec phpfpm php -m
 docker compose exec postgres psql -U beta -d beta
 docker compose down
 ```
-Xt
+
 Stop the stack and delete database data:
 
 ```bash

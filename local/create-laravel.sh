@@ -24,10 +24,18 @@ if [[ -f app/artisan ]]; then
   exit 1
 fi
 
-set -a
-# shellcheck disable=SC1091
-source .env
-set +a
+env_get() {
+  local key="$1"
+  local line
+  line="$(grep -E "^${key}=" .env | tail -n 1 || true)"
+  line="${line#*=}"
+  line="${line%\"}"
+  line="${line#\"}"
+  printf '%s' "$line"
+}
+
+DB_USERNAME="$(env_get DB_USERNAME)"
+DB_DATABASE="$(env_get DB_DATABASE)"
 
 echo "Starting Docker stack..."
 docker compose up -d --build

@@ -2,6 +2,16 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "Generate local HTTPS certs",
+      "type": "shell",
+      "command": "bash",
+      "args": ["${workspaceFolder}/local/generate-certs.sh"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "Laravel: create project",
       "type": "shell",
       "command": "bash",

@@ -24,11 +24,14 @@ cp .env.example .env
 touch local/.env
 ```
 
-2. Build and start the containers:
+2. Generate local HTTPS certificates if they are missing, then start the containers:
 
 ```bash
+bash local/generate-certs.sh
 docker compose up -d --build
 ```
+
+Nginx will not start without `nginx/certs/server.crt` and `nginx/certs/server.key`. These files are generated locally and are not committed.
 
 `local/.env` stays empty until Laravel is installed. `APP_KEY` is generated into that file during install. Do not put `APP_KEY` in the root `.env`: Docker would inject it and Laravel would ignore the generated key.
 
@@ -46,7 +49,7 @@ cp .env.example .env
 
 2. In VS Code / Cursor run **Terminal → Run Task… → Laravel: create project**.
 
-The task starts the stack, creates an empty `local/.env` if needed, installs Laravel in `app/`, lets Laravel write its `.env` over `local/.env`, generates `APP_KEY` when it is empty, and runs migrations. All other settings stay in the root `.env` and override the Laravel file.
+The task generates local HTTPS certificates if needed, starts the stack, creates an empty `local/.env` if needed, installs Laravel in `app/`, lets Laravel write its `.env` over `local/.env`, generates `APP_KEY` when it is empty, and runs migrations. All other settings stay in the root `.env` and override the Laravel file.
 
 ### Manual install
 

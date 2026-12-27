@@ -11,29 +11,72 @@ nginx/certs/*.key
 /app/.env
 /app/.env.backup
 /app/.env.production
+/app/.phpactor.json
+/app/.phpunit.cache
+/app/.phpunit.result.cache
+/app/auth.json
 /app/vendor
 /app/node_modules
+/app/npm-debug.log
+/app/yarn-error.log
 /app/public/build
+/app/public/fonts-manifest.dev.json
 /app/public/hot
 /app/public/storage
 /app/storage/*.key
 /app/storage/pail
+/app/_ide_helper.php
+/app/Homestead.json
+/app/Homestead.yaml
+
+# SQLite leftovers from the Laravel skeleton
+/app/database/*.sqlite*
+
+# Runtime storage and compiled caches
+/app/storage/app/*
+!/app/storage/app/.gitignore
+!/app/storage/app/private/
+!/app/storage/app/public/
+/app/storage/app/private/*
+!/app/storage/app/private/.gitignore
+/app/storage/app/public/*
+!/app/storage/app/public/.gitignore
+/app/storage/framework/*
+!/app/storage/framework/.gitignore
+!/app/storage/framework/cache/
+!/app/storage/framework/sessions/
+!/app/storage/framework/testing/
+!/app/storage/framework/views/
+/app/storage/framework/cache/*
+!/app/storage/framework/cache/.gitignore
+!/app/storage/framework/cache/data/
+!/app/storage/framework/cache/locks/
+/app/storage/framework/cache/data/*
+!/app/storage/framework/cache/data/.gitignore
+/app/storage/framework/cache/locks/*
+!/app/storage/framework/cache/locks/.gitignore
+/app/storage/framework/sessions/*
+!/app/storage/framework/sessions/.gitignore
+/app/storage/framework/testing/*
+!/app/storage/framework/testing/.gitignore
+/app/storage/framework/views/*
+!/app/storage/framework/views/.gitignore
 /app/storage/logs/*
 !/app/storage/logs/.gitignore
 /app/bootstrap/cache/*
 !/app/bootstrap/cache/.gitignore
-/app/.phpunit.cache
-/app/.phpunit.result.cache
-/app/auth.json
 
 # Local mail dumps
 /mailtodisk/*
 !/mailtodisk/.gitkeep
 
 # IDE / OS
+*.log
 .DS_Store
 Thumbs.db
 .idea
+.nova
 .vscode/*
 !.vscode/tasks.json
 .zed
+.cursor/

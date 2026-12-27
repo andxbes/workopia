@@ -1,0 +1,29 @@
+@baseUrl = http://localhost
+
+
+
+### Get Jobs
+GET {{baseUrl}}/jobs/
+
+### Submit
+POST {{baseUrl}}/submit/
+Content-Type: application/json
+
+{
+    "title": "Test",
+    "body": "Test body"
+}
+
+
+### Submit
+POST {{baseUrl}}/api/submit/
+Content-Type: application/json
+
+{
+    "title": "Test",
+    "body": "Test body"
+}
+
+
+### Get Users
+GET {{baseUrl}}/api/users/

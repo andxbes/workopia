@@ -47,10 +47,12 @@ docker compose exec -T phpfpm sh -lc '
   rm -rf "$tmp"
   composer create-project laravel/laravel "$tmp" --prefer-dist --no-interaction
   mkdir -p /app
-  tar -C "$tmp" --exclude=.env -cf - . | tar -C /app -xf -
+  tar -C "$tmp" -cf - . | tar -C /app -xf -
   rm -rf "$tmp"
   rm -f /app/.gitkeep
 '
+
+echo "Laravel .env overwrote local/.env."
 
 if ! grep -qE "^APP_KEY=base64:.+" local/.env; then
   echo "Generating APP_KEY..."

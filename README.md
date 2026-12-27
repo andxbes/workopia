@@ -47,7 +47,7 @@ cp local/.env.example local/.env
 
 2. In VS Code / Cursor run **Terminal → Run Task… → Laravel: create project**.
 
-The task starts the stack, creates Laravel in `app/`, generates `APP_KEY` when it is empty, and runs migrations. It installs into a temporary directory first, so the `local/.env` mount does not block `create-project`.
+The task starts the stack, creates Laravel in `app/`, lets Laravel overwrite `local/.env`, generates `APP_KEY` when it is empty, and runs migrations. Server settings such as database and Redis stay in the root `.env` and override the Laravel file.
 
 ### Manual install
 
@@ -136,14 +136,14 @@ docker compose down -v
 
 | File | Purpose |
 | --- | --- |
-| `.env` | Shared values: Compose project name, UID/GID, Postgres, Redis |
-| `local/.env` | Laravel-only values: app key, URL, session, mail |
+| `.env` | Server values: Compose, UID/GID, database, Redis, mail transport, `APP_URL` |
+| `local/.env` | Laravel application env. The create-project task overwrites this file |
 
 Neither file is committed. The repository keeps only `.env.example` and `local/.env.example`.
 
-Set database and Redis credentials once in the root `.env`. Compose uses them for Postgres and also injects them into `phpfpm`. Laravel prefers real environment variables over `/app/.env`, so `DB_*` and `REDIS_HOST` / `REDIS_PORT` / `REDIS_PASSWORD` do not need to be repeated in `local/.env`.
+Keep connection settings in the root `.env`: which database, host, credentials, Redis, and mail disk path. Compose uses them for Postgres and injects them into `phpfpm`. Laravel prefers those environment variables over `/app/.env`, so a fresh Laravel `.env` can overwrite `local/.env` without losing the Docker database or Redis location.
 
-`local/.env` is mounted into the container as `/app/.env` for the Laravel-only settings.
+`local/.env` is mounted into the container as `/app/.env`.
 
 ## Mail
 

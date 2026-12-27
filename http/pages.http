@@ -15,15 +15,9 @@ Content-Type: application/json
 }
 
 
-### Submit
-POST {{baseUrl}}/api/submit/
-Content-Type: application/json
-
-{
-    "title": "Test",
-    "body": "Test body"
-}
+### Get Users
+GET {{baseUrl}}/api/users/
 
 
 ### Get Users
-GET {{baseUrl}}/api/users/
+GET {{baseUrl}}/user/2

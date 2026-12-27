@@ -11,21 +11,12 @@ Route::get( '/jobs/', function () {
     return "Available jobs";
 } )->name( 'jobs' );
 
-Route::get( '/test/', function () {
-    $url = route( 'jobs' );
-    return '<a href="' . $url . '">Click Here</a>';
-} );
+Route::get( '/user/{id}', function ( string $id ) {
+    return 'User ' . $id;
+} )->where( 'id', '[0-9]+' );
 
 
-Route::match( [ 'get', 'post' ], '/submit/', function () {
-    return "Submitted";
-} );
 
-
-Route::get( '/api/users/', function () {
-    $url = route( 'jobs' );
-    return [
-        [ 'user' => 'Vasya' ],
-        [ 'user' => 'Nastia' ],
-    ];
+Route::get( '/posts/{post}/comments/{comment}', function ( string $postId, string $commentId ) {
+    return 'Post' . $postId . 'Comment' . $commentId;
 } );

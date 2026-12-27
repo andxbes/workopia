@@ -29,6 +29,37 @@
         "clear": true
       },
       "problemMatcher": []
+    },
+    {
+      "label": "Frontend: npm install",
+      "type": "shell",
+      "command": "bash",
+      "args": ["-lc", "source \"$HOME/.nvm/nvm.sh\" && nvm use && npm install"],
+      "options": {
+        "cwd": "${workspaceFolder}/app"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Frontend: npm run dev",
+      "type": "shell",
+      "command": "bash",
+      "args": ["-lc", "source \"$HOME/.nvm/nvm.sh\" && nvm use && npm run dev"],
+      "options": {
+        "cwd": "${workspaceFolder}/app"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Frontend: npm run build",
+      "type": "shell",
+      "command": "bash",
+      "args": ["-lc", "source \"$HOME/.nvm/nvm.sh\" && nvm use && npm run build"],
+      "options": {
+        "cwd": "${workspaceFolder}/app"
+      },
+      "problemMatcher": []
     }
   ]
 }

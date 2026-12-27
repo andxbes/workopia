@@ -110,11 +110,20 @@ docker compose exec phpfpm composer require vendor/package
 docker compose exec phpfpm php artisan list
 ```
 
-Laravel frontend assets need Node.js on the host or a separate container. The PHP image does not include Node.
+Laravel frontend assets need Node.js 20.19+ or 22.12+ on the host. The PHP image does not include Node. The repo has `.nvmrc` for Node 24.
 
 ```bash
 cd app
+nvm use
 npm install
+npm run dev
+```
+
+Keep `npm run dev` running and open [http://localhost](http://localhost). For a static production build:
+
+```bash
+cd app
+nvm use
 npm run build
 ```
 

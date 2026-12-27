@@ -82,3 +82,4 @@ Thumbs.db
 !.vscode/tasks.json
 .zed
 .cursor/
+app/package-lock.json

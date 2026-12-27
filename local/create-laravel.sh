@@ -9,6 +9,8 @@ if [[ ! -f .env ]]; then
   exit 1
 fi
 
+bash "$ROOT/local/generate-certs.sh"
+
 if [[ -d local/.env ]]; then
   echo "local/.env is a directory. Remove it and create an empty file instead."
   exit 1

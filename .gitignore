@@ -4,8 +4,10 @@
 .env.production
 local/.env
 
-# TLS private key
+# Generated local HTTPS certificates
 nginx/certs/*.key
+nginx/certs/*.crt
+!nginx/certs/.gitkeep
 
 # Laravel app artifacts
 /app/.env

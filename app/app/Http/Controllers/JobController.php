@@ -3,12 +3,13 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class JobController extends Controller {
     /**
      * Display a listing of the resource.
      */
-    public function index() {
+    public function index(): View {
         $title       = 'Available Jobs';
         $description = 'All Jobs';
         $jobs        = [
@@ -23,14 +24,14 @@ class JobController extends Controller {
     /**
      * Show the form for creating a new resource.
      */
-    public function create() {
+    public function create(): View {
         return view( 'jobs.create' );
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store( Request $request ) {
+    public function store( Request $request ): string {
         $title       = $request->input( 'title' );
         $description = $request->input( 'description' );
 
@@ -40,14 +41,14 @@ class JobController extends Controller {
     /**
      * Display the specified resource.
      */
-    public function show( string $id ) {
+    public function show( string $id ): View {
         return view( 'jobs.show', compact( 'id' ) );
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit( string $id ) {
+    public function edit( string $id ): string {
         $title       = $request->input( 'title' );
         $description = $request->input( 'description' );
 
@@ -57,7 +58,7 @@ class JobController extends Controller {
     /**
      * Update the specified resource in storage.
      */
-    public function update( Request $request, string $id ) {
+    public function update( Request $request, string $id ): string {
         $title       = $request->input( 'title' );
         $description = $request->input( 'description' );
 
@@ -67,7 +68,7 @@ class JobController extends Controller {
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy( string $id ) {
+    public function destroy( string $id ): string {
         return "Remove ID: $id";
     }
 }

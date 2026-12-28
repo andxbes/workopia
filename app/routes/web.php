@@ -2,6 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Illuminate\View\View;
 
 Route::get( '/', function () {
     return view( 'welcome' );
@@ -9,7 +10,23 @@ Route::get( '/', function () {
 
 
 Route::get( '/jobs/', function () {
-    return view( 'jobs.index' );
+
+    $title       = 'Available Jobs';
+    $description = 'All Jobs';
+    $jobs        = [
+        'Web, Developer',
+        'Database, Admin',
+        'Software, Engineer',
+        'System, Analyst'
+    ];
+
+    return View( 'jobs.index', compact( 'title', 'description', 'jobs' ) );
+
+
+    // return view( 'jobs.index', [
+    //     'title' => $title,
+    // ] )->with( 'description', $description );
+
 } )->name( 'jobs' );
 
 Route::get( '/jobs/create/', function () {

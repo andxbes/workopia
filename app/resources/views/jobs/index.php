@@ -8,13 +8,16 @@
 </head>
 
 <body>
-    <h1>Available Jobs</h1>
-    <ul>
-        <li>Web Developer</li>
-        <li>Database Admin</li>
-        <li>Software Engineer</li>
-        <li>System Analyst</li>
-    </ul>
+    <h1><?= htmlspecialchars( $title ) ?></h1>
+    <p><?= htmlspecialchars( $description ) ?></p>
+
+    <?php if ( ! empty( $jobs ) ) : ?>
+        <ul>
+            <?php foreach ( $jobs as $job ) : ?>
+                <li><?php echo htmlspecialchars( $job ) ?></li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
 </body>
 
 </html>

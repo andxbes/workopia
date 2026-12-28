@@ -1,37 +1,20 @@
 <?php
 
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\JobController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\View\View;
 
-Route::get( '/', function () {
-    return view( 'welcome' );
-} );
+// Route::get( '/', function () {
+//     return view( 'welcome' );
+// } );
 
+Route::get( '/', [ HomeController::class, 'index' ] )->name( 'home' );
 
-Route::get( '/jobs/', function () {
+Route::get( '/jobs/', [ JobController::class, 'index' ] )->name( 'jobs' );
 
-    $title       = 'Available Jobs';
-    $description = 'All Jobs';
-    $jobs        = [
-        'Web Developer',
-        'Database Admin',
-        'Software Engineer',
-        'System Analyst'
-    ];
-
-    return View( 'jobs.index', compact( 'title', 'description', 'jobs' ) );
-
-
-    // return view( 'jobs.index', [
-    //     'title' => $title,
-    // ] )->with( 'description', $description );
-
-} )->name( 'jobs' );
-
-Route::get( '/jobs/create/', function () {
-    return view( 'jobs.create' );
-} );
+Route::get( '/jobs/create/', [ JobController::class, 'create' ] )->name( 'jobsCreate' );
 
 
 // Route::get( '/test/', function ( Request $request ) {

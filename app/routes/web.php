@@ -14,10 +14,10 @@ Route::get( '/jobs/', function () {
     $title       = 'Available Jobs';
     $description = 'All Jobs';
     $jobs        = [
-        'Web, Developer',
-        'Database, Admin',
-        'Software, Engineer',
-        'System, Analyst'
+        'Web Developer',
+        'Database Admin',
+        'Software Engineer',
+        'System Analyst'
     ];
 
     return View( 'jobs.index', compact( 'title', 'description', 'jobs' ) );

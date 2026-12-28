@@ -5,28 +5,6 @@
 ### Get Jobs
 GET {{baseUrl}}/jobs/
 
-### Submit
-POST {{baseUrl}}/submit/
-Content-Type: application/json
-
-{
-    "title": "Test",
-    "body": "Test body"
-}
-
-### Get Users
-GET {{baseUrl}}/test/
 
 ### Get Users
 GET {{baseUrl}}/api/users/
-
-
-### Get Users
-GET {{baseUrl}}/user/2
-
-
-### Get Users
-GET {{baseUrl}}/test2
-
-### Get Users
-GET {{baseUrl}}/read-cookie/

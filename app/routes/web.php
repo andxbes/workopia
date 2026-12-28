@@ -15,6 +15,8 @@ Route::get( '/', [ HomeController::class, 'index' ] )->name( 'home' );
 Route::get( '/jobs/', [ JobController::class, 'index' ] )->name( 'jobs' );
 
 Route::get( '/jobs/create/', [ JobController::class, 'create' ] )->name( 'jobsCreate' );
+Route::post( '/jobs/create/', [ JobController::class, 'store' ] );
+Route::get( '/jobs/{id}/', [ JobController::class, 'show' ] )->where( 'id', '[0-9]' );
 
 
 // Route::get( '/test/', function ( Request $request ) {

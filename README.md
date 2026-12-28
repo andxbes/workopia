@@ -168,4 +168,6 @@ Compose injects the root `.env` into `phpfpm`. Laravel prefers those environment
 ## Add Controller 
 ```
 php artisan make:controller JobController
+
+php artisan make:controller JobController --resource
 ```

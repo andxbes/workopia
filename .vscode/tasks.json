@@ -5,9 +5,16 @@
       "label": "Generate local HTTPS certs",
       "type": "shell",
       "command": "bash",
-      "args": ["${workspaceFolder}/local/generate-certs.sh"],
+      "args": [
+        "${workspaceFolder}/local/generate-certs.sh"
+      ],
       "options": {
         "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
       },
       "problemMatcher": []
     },
@@ -15,7 +22,9 @@
       "label": "Laravel: create project",
       "type": "shell",
       "command": "bash",
-      "args": ["${workspaceFolder}/local/create-laravel.sh"],
+      "args": [
+        "${workspaceFolder}/local/create-laravel.sh"
+      ],
       "options": {
         "cwd": "${workspaceFolder}"
       },
@@ -29,6 +38,6 @@
         "clear": true
       },
       "problemMatcher": []
-    }
+    },
   ]
 }

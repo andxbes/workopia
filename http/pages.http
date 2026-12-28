@@ -23,3 +23,10 @@ GET {{baseUrl}}/api/users/
 
 ### Get Users
 GET {{baseUrl}}/user/2
+
+
+### Get Users
+GET {{baseUrl}}/test2
+
+### Get Users
+GET {{baseUrl}}/read-cookie/

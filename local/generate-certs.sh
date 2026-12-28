@@ -13,24 +13,38 @@ if [[ -d "$KEY" || -d "$CRT" ]]; then
   exit 1
 fi
 
-if [[ -f "$KEY" && -f "$CRT" ]]; then
+cert_is_trusted() {
+  [[ -f "$KEY" && -f "$CRT" ]] || return 1
+  command -v openssl >/dev/null 2>&1 || return 1
+  openssl x509 -in "$CRT" -noout -issuer 2>/dev/null | grep -qi 'mkcert'
+}
+
+if cert_is_trusted; then
   echo "Local HTTPS certificates already exist."
   exit 0
 fi
 
-if ! command -v openssl >/dev/null 2>&1; then
-  echo "openssl is required to generate local HTTPS certificates."
+if ! command -v mkcert >/dev/null 2>&1; then
+  echo "mkcert is required to generate trusted local HTTPS certificates."
+  echo "Install it with: sudo pacman -S mkcert nss"
   exit 1
 fi
 
-echo "Generating local HTTPS certificates for localhost..."
-openssl req -x509 -nodes -newkey rsa:2048 \
-  -keyout "$KEY" \
-  -out "$CRT" \
-  -days 825 \
-  -subj "/CN=localhost" \
-  -addext "subjectAltName=DNS:localhost,IP:127.0.0.1"
+if [[ -f "$KEY" || -f "$CRT" ]]; then
+  echo "Replacing existing HTTPS certificates with mkcert certificates..."
+fi
+
+echo "Installing local mkcert CA into the system and browsers..."
+mkcert -install
+
+echo "Generating trusted HTTPS certificates for localhost..."
+mkcert -cert-file "$CRT" -key-file "$KEY" localhost 127.0.0.1 ::1
 
 chmod 644 "$CRT"
 chmod 600 "$KEY"
 echo "Wrote $CRT and $KEY"
+
+if docker compose -f "$ROOT/docker-compose.yml" ps --status running --services 2>/dev/null | grep -qx nginx; then
+  echo "Restarting nginx to load the new certificates..."
+  docker compose -f "$ROOT/docker-compose.yml" restart nginx
+fi

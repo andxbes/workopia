@@ -160,6 +160,12 @@ Neither file is committed. The repository keeps `.env.example` and an empty `loc
 
 Compose injects the root `.env` into `phpfpm`. Laravel prefers those environment variables over `/app/.env`. Keep `APP_KEY` only in `local/.env`.
 
+
+## Generate APP_KEY 
+```
+php artisan key:generate
+```
+
 ## Mail
 
 `MAIL_MAILER=sendmail` calls `/usr/local/bin/phpmailer`. The script stores messages in `/mails`, which is `mailtodisk/` on the host.

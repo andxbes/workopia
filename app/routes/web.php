@@ -10,11 +10,6 @@ use Illuminate\View\View;
 //     return view( 'welcome' );
 // } );
 
-Route::get( '/', [ HomeController::class, 'index' ] )->name( 'home' );
-
-
-Route::resource( 'jobs', JobController::class);
-
 // Route::get( '/jobs/', [ JobController::class, 'index' ] )->name( 'jobs' );
 
 // Route::get( '/jobs/create/', [ JobController::class, 'create' ] )->name( 'jobsCreate' );
@@ -48,3 +43,5 @@ Route::resource( 'jobs', JobController::class);
 // } );
 
 
+Route::get( '/', [ HomeController::class, 'index' ] )->name( 'home' );
+Route::resource( 'jobs', JobController::class );

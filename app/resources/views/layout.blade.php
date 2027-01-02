@@ -13,11 +13,14 @@
     @if ( file_exists( public_path( 'build/manifest.json' ) ) || file_exists( public_path( 'hot' ) ) )
         @vite( [ 'resources/css/app.css', 'resources/js/app.js' ] )
     @endif
+
+
+    @include( 'partials/metrics' )
 </head>
 
 <body class="bg-gray-100">
 
-    @include( 'partials/navbar' )
+    <x-header/>
 
     <main class="container mx-auto p-4 mt-4">
         @yield( 'content' )

@@ -1,5 +1,5 @@
-@extends( 'layout' )
 
-@section( 'content' )
+<x-layout>
+    <x-slot name="title">Welcome to Workopia</x-slot>
     <h1>Welcome to Workopia</h1>
-@endsection
+</x-layout>

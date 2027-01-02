@@ -1,7 +1,9 @@
-@extends( 'layout' )
-@section( 'title' )
-    show Jobs
-@endsection
-@section( 'content' )
+
+<x-layout>
+    <x-slot name="title">
+        Show Jobs
+    </x-slot>
+
     <h1>Show job {{$id}}</h1>
-@endsection
+
+</x-layout>

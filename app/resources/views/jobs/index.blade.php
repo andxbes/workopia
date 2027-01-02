@@ -1,9 +1,9 @@
-@extends( 'layout' )
-@section( 'content' )
 
-    @section( 'title' )
+<x-layout>
+
+    <x-slot name="title">
         All Jobs
-    @endsection
+    </x-slot>
     <h1>{{$title}}</h1>
     <p>{{$description}}</p>
 
@@ -20,4 +20,5 @@
     </ul>
     {{-- @endif --}}
 
-@endsection
+
+</x-layout>

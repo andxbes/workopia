@@ -164,15 +164,3 @@ Compose injects the root `.env` into `phpfpm`. Laravel prefers those environment
 
 `MAIL_MAILER=sendmail` calls `/usr/local/bin/phpmailer`. The script stores messages in `/mails`, which is `mailtodisk/` on the host.
 
-
-## Add Controller 
-```
-php artisan make:controller JobController
-
-php artisan make:controller JobController --resource
-```
-
-## Add Component 
-```
-php artisan make:component Header
-```

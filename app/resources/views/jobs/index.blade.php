@@ -1,13 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
+@extends( 'layout' )
+@section( 'content' )
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{$title}}</title>
-</head>
-
-<body>
+    @section( 'title' )
+        All Jobs
+    @endsection
     <h1>{{$title}}</h1>
     <p>{{$description}}</p>
 
@@ -23,6 +19,5 @@
         @endforelse
     </ul>
     {{-- @endif --}}
-</body>
 
-</html>
+@endsection

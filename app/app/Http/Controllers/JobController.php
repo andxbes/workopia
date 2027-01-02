@@ -48,7 +48,7 @@ class JobController extends Controller {
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit( string $id ): string {
+    public function edit( Request $request, string $id ): string {
         $title       = $request->input( 'title' );
         $description = $request->input( 'description' );
 

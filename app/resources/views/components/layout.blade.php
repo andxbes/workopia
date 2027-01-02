@@ -7,6 +7,11 @@
 
     <title>{{$title ?? 'Workopia | Find and list jobs'}}</title>
 
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+        integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
     @fonts
 
     <!-- Styles / Scripts -->
@@ -21,7 +26,7 @@
 <body class="bg-gray-100">
     <x-header/>
     <main class="container mx-auto p-4 mt-4">
-        {{$slot}}
+        {!!$slot!!}
     </main>
 </body>
 
